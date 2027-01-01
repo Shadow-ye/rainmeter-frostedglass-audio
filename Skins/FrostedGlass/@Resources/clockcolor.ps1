@@ -77,7 +77,7 @@ function Get-ClockLook($lum, $jump, $r, $g, $b) {
 # a color set in Settings.inc wins. It comes with a leading ":", because PowerShell
 # refuses an empty argument when ClockColor is empty.
 $Fixed = $Fixed.TrimStart(':')
-if ($Fixed -match '^\s*(\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3})') { "$($matches[1] -replace '\s', ''),245|0,0,0,120|Shadow|$clear"; exit }
+if ($Fixed -match '^\s*(\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3})') { "$($matches[1] -replace '\s', ''),235|255,255,255,90|Shadow|$clear"; exit }
 if ($Fixed -eq 'test') { return } # lets the tests load the functions above
 
 try {

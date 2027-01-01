@@ -12,10 +12,10 @@
 
 | 组件 | 路径 / 来源 | 说明 |
 | --- | --- | --- |
-| 圆环音频 `AudioRing` | `Skins/FrostedGlass/AudioRing` | 96 根天蓝径向柱（AudioLevel 驱动）；内部两段残缺圆环差速反向变速旋转；中心嵌入圆形抠图的圆徽 `logo.png` |
-| 柱状音频 `AudioBars` | `Skins/FrostedGlass/AudioBars` | 64 根跳动柱（频谱平滑算法参考 Monstercat Visualizer）；下方配深蓝实线地平线（两端各伸出 6px）与双段透明度渐淡镜像倒影 |
+| 圆环音频 `AudioRing` | `Skins/FrostedGlass/AudioRing` | 96 根天蓝径向柱（AudioLevel 驱动）；内部两段残缺圆环差速反向变速旋转；中心嵌入圆形抠图的圆徽 `logo.png`；**左键单击打开 `D:\AAAAAAHOME\Music`** |
+| 柱状音频 `AudioBars` | `Skins/FrostedGlass/AudioBars` | 64 根跳动柱（频谱平滑算法参考 Monstercat Visualizer）；下方配深蓝实线地平线（两端各伸出 6px）与双段透明度渐淡镜像倒影；**左键单击打开 `D:\AAAAAAHOME\Music`** |
 | 毛玻璃卡片组 | `Skins/FrostedGlass/Cards` | FrostedGlass 原卡片开启 CPU/GPU 实时曲线（`GraphCPU` / `GraphGPU`）；边框改为 4px 天蓝（`80,200,255`）；窗口圆角裁剪去外发光、去内部渐变柔光；天气城市设为青岛 |
-| 时钟 | `Skins/FrostedGlass/Clock` | 原 FrostedGlass 时钟，保留随壁纸明暗自适应的文字描边/阴影 |
+| 时钟 | `Skins/FrostedGlass/Clock` | 原 FrostedGlass 时钟，固定为浅色背景「黑色版」：字色 `28,30,36`（`ClockColor`）+ 原版淡白柔光投影，字重保持原版常规粗细 |
 
 所有组件都是**原生 Rainmeter 配置 + AudioLevel 音频插件**，无播放器、无封面依赖、无额外 exe/dll，可直接拖放位置。
 
@@ -65,6 +65,16 @@ python install.py --restart
 | `[Variables]` | `Multiplier=40` / `Sensitivity=35` | 跳动灵敏度 |
 | `[HorizonSolid]` | `Fill Color 20,110,170,255`、宽 `372` | 深蓝地平线颜色与长度 |
 | `MirrorFade1_*` / `MirrorFade2_*` | `alpha=85` / `26` | 倒影近段与远段的透明度 |
+
+### 点击打开音乐文件夹
+
+`AudioRing.ini` 和 `AudioBars.ini` 的 `[Rainmeter]` 段都有：
+
+```ini
+LeftMouseUpAction=["explorer.exe" "D:\AAAAAAHOME\Music"]
+```
+
+单击组件即可在资源管理器中打开该目录，改成自己的路径后刷新皮肤生效。
 
 ## 目录结构
 
